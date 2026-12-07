@@ -1,0 +1,39 @@
+# Verification commands for hello-shared (Lecture 1 homework)
+#
+# Run in bash, in this order, starting from the root of the repository.
+#
+# Toolchain: GNU Toolchain for the A-profile Architecture 9.2-2019.12,
+# prefix aarch64-none-linux-gnu- (chosen for glibc 2.31 compatibility; see notes.md).
+# It is downloaded into hello-shared/toolchain/ and skipped if already present.
+
+# --- 1. Environment setup ---
+cd hello-shared
+TC_NAME=gcc-arm-9.2-2019.12-x86_64-aarch64-none-linux-gnu
+TC_URL=https://developer.arm.com/-/media/Files/downloads/gnu-a/9.2-2019.12/binrel/$TC_NAME.tar.xz
+mkdir -p toolchain
+[ -d toolchain/$TC_NAME ] || curl -fL -o toolchain/$TC_NAME.tar.xz "$TC_URL"
+[ -d toolchain/$TC_NAME ] || curl -fL -o toolchain/$TC_NAME.tar.xz.asc "$TC_URL.asc"
+[ -d toolchain/$TC_NAME ] || (cd toolchain && md5sum -c $TC_NAME.tar.xz.asc)
+[ -d toolchain/$TC_NAME ] || tar -xf toolchain/$TC_NAME.tar.xz -C toolchain
+export PATH="$PWD/toolchain/$TC_NAME/bin:$PATH"
+export CROSS_COMPILE=aarch64-none-linux-gnu-
+"${CROSS_COMPILE}gcc" --version
+
+# --- 2. Clean ---
+make clean
+
+# --- 3. Build ---
+make
+
+# --- 4. Check both artifact architectures ---
+file hello
+file libmessage.so
+
+# --- 5. Dependencies (NEEDED) and runtime search path (RPATH) ---
+"${CROSS_COMPILE}readelf" -d hello
+"${CROSS_COMPILE}readelf" -d libmessage.so
+
+# --- 6. Symbols: print_message undefined in hello, defined in libmessage.so;
+#        output routine imported from libc ---
+"${CROSS_COMPILE}readelf" --dyn-syms -W hello
+"${CROSS_COMPILE}readelf" --dyn-syms -W libmessage.so

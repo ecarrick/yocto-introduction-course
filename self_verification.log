@@ -1,0 +1,114 @@
+edison@edison-XPS-15:~/source/iomico-linux/yocto-introduction-course$ source verification_commands.txt 
+aarch64-none-linux-gnu-gcc (GNU Toolchain for the A-profile Architecture 9.2-2019.12 (arm-9.10)) 9.2.1 20191025
+Copyright (C) 2019 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+rm -f *.o *.so hello
+aarch64-none-linux-gnu-gcc -Wall -g -c main.c
+aarch64-none-linux-gnu-gcc -Wall -g -fPIC -c message.c
+aarch64-none-linux-gnu-gcc -Wall -g -shared -o libmessage.so message.o
+aarch64-none-linux-gnu-gcc -Wall -g -o hello main.o -L ./ -l message -Wl,-rpath='$ORIGIN'
+hello: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 3.7.0, with debug_info, not stripped
+libmessage.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, with debug_info, not stripped
+
+Dynamic section at offset 0xdd8 contains 27 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libmessage.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000000f (RPATH)              Library rpath: [$ORIGIN]
+ 0x000000000000000c (INIT)               0x4004b0
+ 0x000000000000000d (FINI)               0x4006dc
+ 0x0000000000000019 (INIT_ARRAY)         0x410dc8
+ 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x410dd0
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x0000000000000004 (HASH)               0x400278
+ 0x000000006ffffef5 (GNU_HASH)           0x4002a8
+ 0x0000000000000005 (STRTAB)             0x400370
+ 0x0000000000000006 (SYMTAB)             0x4002c8
+ 0x000000000000000a (STRSZ)              151 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000015 (DEBUG)              0x0
+ 0x0000000000000003 (PLTGOT)             0x410fe8
+ 0x0000000000000002 (PLTRELSZ)           96 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x400450
+ 0x0000000000000007 (RELA)               0x400438
+ 0x0000000000000008 (RELASZ)             24 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffffe (VERNEED)            0x400418
+ 0x000000006fffffff (VERNEEDNUM)         1
+ 0x000000006ffffff0 (VERSYM)             0x400408
+ 0x0000000000000000 (NULL)               0x0
+
+Dynamic section at offset 0xdf0 contains 25 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000000c (INIT)               0x468
+ 0x000000000000000d (FINI)               0x5c4
+ 0x0000000000000019 (INIT_ARRAY)         0x10de0
+ 0x000000000000001b (INIT_ARRAYSZ)       8 (bytes)
+ 0x000000000000001a (FINI_ARRAY)         0x10de8
+ 0x000000000000001c (FINI_ARRAYSZ)       8 (bytes)
+ 0x0000000000000004 (HASH)               0x190
+ 0x000000006ffffef5 (GNU_HASH)           0x1c8
+ 0x0000000000000005 (STRTAB)             0x2c8
+ 0x0000000000000006 (SYMTAB)             0x1f0
+ 0x000000000000000a (STRSZ)              125 (bytes)
+ 0x000000000000000b (SYMENT)             24 (bytes)
+ 0x0000000000000003 (PLTGOT)             0x10fe8
+ 0x0000000000000002 (PLTRELSZ)           72 (bytes)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x420
+ 0x0000000000000007 (RELA)               0x378
+ 0x0000000000000008 (RELASZ)             168 (bytes)
+ 0x0000000000000009 (RELAENT)            24 (bytes)
+ 0x000000006ffffffe (VERNEED)            0x358
+ 0x000000006fffffff (VERNEEDNUM)         1
+ 0x000000006ffffff0 (VERSYM)             0x346
+ 0x000000006ffffff9 (RELACOUNT)          3
+ 0x0000000000000000 (NULL)               0x0
+
+Symbol table '.dynsym' contains 7 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND _ITM_deregisterTMCloneTable
+     2: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND print_message
+     3: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND __libc_start_main@GLIBC_2.17 (2)
+     4: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND __gmon_start__
+     5: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND abort@GLIBC_2.17 (2)
+     6: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND _ITM_registerTMCloneTable
+
+Symbol table '.dynsym' contains 9 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND 
+     1: 0000000000000468     0 SECTION LOCAL  DEFAULT    9 
+     2: 0000000000011018     0 SECTION LOCAL  DEFAULT   21 
+     3: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND _ITM_deregisterTMCloneTable
+     4: 0000000000000000     0 FUNC    WEAK   DEFAULT  UND __cxa_finalize@GLIBC_2.17 (2)
+     5: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND __gmon_start__
+     6: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND puts@GLIBC_2.17 (2)
+     7: 0000000000000000     0 NOTYPE  WEAK   DEFAULT  UND _ITM_registerTMCloneTable
+     8: 00000000000005a4    32 FUNC    GLOBAL DEFAULT   11 print_message
+edison@edison-XPS-15:~/source/iomico-linux/yocto-introduction-course/hello-shared$ scp hello libmessage.so pi:~
+hello                                                                                                                      100%   14KB   3.0MB/s   00:00    
+libmessage.so                                                                                                              100%   12KB   2.8MB/s   00:00    
+edison@edison-XPS-15:~/source/iomico-linux/yocto-introduction-course/hello-shared$ ssh pi
+Linux raspberrypi 6.1.21-v8+ #1642 SMP PREEMPT Mon Apr  3 17:24:16 BST 2023 aarch64
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+Last login: Mon Dec  7 14:20:38 2026 from x.x.x.x
+Welcome to fish, the friendly interactive shell
+Type `help` for instructions on how to use fish
+pi@raspberrypi ~> ls
+hello*  libmessage.so*  tmp/
+pi@raspberrypi ~> ./hello
+Hello from a shared library!
+pi@raspberrypi ~> exit
+Connection to x.x.x.x closed.
